@@ -797,7 +797,7 @@ fun VoidImportPlaylistSheet(
                                 .background(VoidColors.SurfaceContainer)
                                 .padding(10.dp),
                         ) {
-                            Text("EN BÓVEDA", style = VoidTextStyles.LabelXs, color = VoidColors.OnSurfaceVariant)
+                            Text("YA DESCARGADAS", style = VoidTextStyles.LabelXs, color = VoidColors.OnSurfaceVariant)
                             Text(
                                 text = "$localMatchCount Locales",
                                 style = VoidTextStyles.TitleMd,

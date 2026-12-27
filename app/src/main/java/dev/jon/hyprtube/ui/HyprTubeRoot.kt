@@ -808,11 +808,7 @@ fun HyprTubeRoot(
                 add(
                     NavDest(
                         id = NAV_EXPLORE,
-                        label = when {
-                            isVoid -> "Explorar"
-                            isAkira && isWide -> "Expl"
-                            else -> "Explorar"
-                        },
+                        label = "Explorar",
                         icon = when {
                             isVoid -> VoidIcons.Search
                             isAkira -> AkiraIcons.NavExplore
@@ -824,11 +820,7 @@ fun HyprTubeRoot(
                 add(
                     NavDest(
                         id = NAV_OFFLINE,
-                        label = when {
-                            isVoid -> "Offline"
-                            isAkira && isWide -> "Off"
-                            else -> "Offline"
-                        },
+                        label = "Offline",
                         icon = when {
                             isVoid -> VoidIcons.NavOffline
                             isAkira -> AkiraIcons.NavOffline
@@ -840,7 +832,7 @@ fun HyprTubeRoot(
                 add(
                     NavDest(
                         id = NAV_LIBRARY,
-                        label = if (isVoid) "Biblio" else "Biblioteca",
+                        label = "Biblioteca",
                         icon = when {
                             isVoid -> VoidIcons.NavLibrary
                             isAkira -> AkiraIcons.NavLibrary
@@ -853,7 +845,7 @@ fun HyprTubeRoot(
                     add(
                         NavDest(
                             id = NAV_DOWNLOADS,
-                            label = if (isVoid) "Bajar" else "Descargas",
+                            label = "Descargas",
                             icon = when {
                                 isVoid -> VoidIcons.NavDownloads
                                 isAkira -> AkiraIcons.NavDownloads

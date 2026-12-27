@@ -123,9 +123,9 @@ fun HyprUpdateBanner(
                 ) {
                     Text(
                         text = when {
-                            isReady && isAkira -> "UPDATE LISTO // V${release.versionName}"
+                            isReady && isAkira -> "NUEVA VERSIÓN // v${release.versionName}"
                             isReady -> "Actualización v${release.versionName} lista"
-                            isAkira -> "BAJANDO V${release.versionName} // $pct%"
+                            isAkira -> "DESCARGANDO v${release.versionName} · $pct%"
                             else -> "Descargando v${release.versionName} · $pct%"
                         },
                         style = when {

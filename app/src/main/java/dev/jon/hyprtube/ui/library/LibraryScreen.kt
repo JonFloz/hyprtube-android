@@ -168,7 +168,7 @@ fun LibraryScreen(
             }
             AkiraScreenTitleStrip(
                 title = "BIBLIOTECA",
-                telemetry = "MEM // ${formatTwoDigits(favorites.size)}·${formatTwoDigits(cappedHistory.size)}·${formatTwoDigits(related.size)}",
+                telemetry = "GUARDADOS · ${formatTwoDigits(favorites.size)}·${formatTwoDigits(cappedHistory.size)}·${formatTwoDigits(related.size)}",
                 accentColor = AkiraColors.Primary,
                 telemetryColor = AkiraColors.Tertiary,
                 modifier = Modifier.padding(horizontal = HyprDimens.ScreenMarginH, vertical = 2.dp),

@@ -343,9 +343,9 @@ fun VoidPlayerSheet(
                                 val trackPos = if (playback.queue.size > 1 && playback.currentIndex >= 0) {
                                     "PISTA ${playback.currentIndex + 1}/${playback.queue.size}"
                                 } else if (playback.isLocalMedia) {
-                                    "BÓVEDA LOCAL"
+                                    "ARCHIVO LOCAL"
                                 } else {
-                                    "STREAMING"
+                                    "EN LÍNEA"
                                 }
                                 Text(
                                     text = trackPos,

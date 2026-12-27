@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.jon.hyprtube.BuildConfig
 import dev.jon.hyprtube.ui.theme.AkiraColors
 import dev.jon.hyprtube.ui.theme.AkiraIcons
 import dev.jon.hyprtube.ui.theme.AkiraShapes
@@ -101,14 +102,14 @@ fun AkiraTopBrandHeader(
                                 .padding(horizontal = 5.dp, vertical = 1.dp),
                         ) {
                             Text(
-                                text = "V6",
+                                text = "v${BuildConfig.VERSION_NAME}",
                                 style = AkiraTextStyles.LabelSm,
                                 color = AkiraColors.OnTertiary,
                             )
                         }
                     }
                     Text(
-                        text = "SYS.ON // NEO-TOKYO",
+                        text = "MÚSICA Y VIDEO",
                         style = AkiraTextStyles.LabelSm,
                         color = AkiraColors.Secondary,
                     )

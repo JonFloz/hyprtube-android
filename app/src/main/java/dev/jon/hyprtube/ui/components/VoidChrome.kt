@@ -524,7 +524,7 @@ fun VoidMiniPlayerCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 val sub = when {
-                    isResolving -> "Resolviendo..."
+                    isResolving -> "Cargando..."
                     isBuffering -> "Cargando..."
                     else -> item.channel.ifBlank { if (item.isLocal) "Local" else "YouTube" }
                 }
@@ -643,7 +643,7 @@ fun VoidLandscapeMiniPlayerCard(
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 val sub = when {
-                    isResolving -> " · Resolviendo..."
+                    isResolving -> " · Cargando..."
                     isBuffering -> " · Cargando..."
                     item.channel.isNotBlank() -> " · ${item.channel}"
                     else -> ""

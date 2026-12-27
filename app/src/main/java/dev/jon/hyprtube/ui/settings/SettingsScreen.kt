@@ -164,7 +164,7 @@ fun SettingsScreen(
             if (isAkira) {
                 AkiraScreenTitleStrip(
                     title = "AJUSTES",
-                    telemetry = "CONFIG // MOTOR V${BuildConfig.VERSION_NAME}",
+                    telemetry = "VERSIÓN ${BuildConfig.VERSION_NAME}",
                     accentColor = AkiraColors.Primary,
                     telemetryColor = AkiraColors.Secondary,
                 )
@@ -591,7 +591,7 @@ fun SettingsScreen(
         item(key = "sec_offline_header") {
             if (isAkira) {
                 Text(
-                    text = "03 // BÓVEDA Y SISTEMA",
+                    text = "03 // ARCHIVOS LOCALES",
                     style = AkiraTextStyles.LabelSm,
                     color = AkiraColors.Primary,
                 )
@@ -735,7 +735,7 @@ fun SettingsScreen(
         item(key = "sec_updates_header") {
             if (isAkira) {
                 Text(
-                    text = "06 // ACTUALIZACIONES GITHUB",
+                    text = "06 // ACTUALIZACIONES",
                     style = AkiraTextStyles.LabelSm,
                     color = AkiraColors.Secondary,
                 )

@@ -597,7 +597,7 @@ fun VoidOfflineScreen(
                                 color = VoidColors.OnSurface,
                             )
                             Text(
-                                text = "Concede acceso a Música y audio / Videos para explorar tu bóveda sin conexión.",
+                                text = "Concede acceso a Música y audio / Videos para ver tus archivos sin conexión.",
                                 style = VoidTextStyles.BodyMd,
                                 color = VoidColors.OnSurfaceVariant,
                             )
@@ -843,7 +843,7 @@ fun VoidOfflineScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
-                                    text = "BÓVEDA LOCAL",
+                                    text = "ARCHIVOS LOCALES",
                                     style = VoidTextStyles.LabelXs,
                                     color = VoidColors.OnSurfaceVariant,
                                     maxLines = 1,

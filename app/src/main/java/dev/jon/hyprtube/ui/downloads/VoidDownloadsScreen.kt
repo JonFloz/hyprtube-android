@@ -164,7 +164,7 @@ fun VoidDownloadsScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         // Editorial Header
         VoidEditorialHeader(
-            tag = "GESTOR",
+            tag = "DESCARGAS",
             dotColor = VoidColors.Warning,
             title = "Descargas",
         ) {
@@ -704,7 +704,7 @@ private fun VoidImportTrackRow(
 ) {
     val statusText = when (track.status) {
         ImportTrackStatus.COMPLETED -> "COMPLETADO"
-        ImportTrackStatus.LINKED_EXISTING -> "EN BÓVEDA"
+        ImportTrackStatus.LINKED_EXISTING -> "YA DESCARGADA"
         ImportTrackStatus.MATCHING -> "BUSCANDO AUDIO..."
         ImportTrackStatus.DOWNLOADING -> "${track.progress.toInt()}% ${track.speed}"
         ImportTrackStatus.PROCESSING -> "CONVIRTIENDO MP3..."

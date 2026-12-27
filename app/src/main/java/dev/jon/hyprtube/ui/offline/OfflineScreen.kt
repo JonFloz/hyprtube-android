@@ -661,7 +661,7 @@ fun OfflineScreen(
                         ) {
                             AkiraScreenTitleStrip(
                                 title = "OFFLINE",
-                                telemetry = "BÓVEDA // LOCAL",
+                                telemetry = "SIN CONEXIÓN",
                                 accentColor = AkiraColors.Secondary,
                                 telemetryColor = AkiraColors.Tertiary,
                             )

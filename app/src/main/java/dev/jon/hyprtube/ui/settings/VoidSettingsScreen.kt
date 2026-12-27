@@ -115,7 +115,7 @@ fun VoidSettingsScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         VoidEditorialHeader(
-            tag = "SISTEMA",
+            tag = "CONFIGURACIÓN",
             dotColor = VoidColors.OnSurface,
             title = "Ajustes",
         )
@@ -174,8 +174,8 @@ fun VoidSettingsScreen(
                             .voidGroupedRowSurface(isFirst = false, isLast = false),
                     ) {
                         VoidSettingsValueRow(
-                            title = "Calidad base",
-                            subtitle = "RESOLUCIÓN WI-FI",
+                            title = "Calidad de video",
+                            subtitle = "PREFERIDA EN WI-FI",
                             trailingText = qualityLabel,
                             onClick = { showQualitySelector = !showQualitySelector },
                             applyGroupSurface = false,
@@ -302,7 +302,7 @@ fun VoidSettingsScreen(
                 // 3. Audio y motor
                 item(key = "void_hdr_audio", contentType = "sec_hdr") {
                     Text(
-                        text = "Audio y motor",
+                        text = "Audio y reproducción",
                         style = VoidTextStyles.HeadlineSm,
                         color = VoidColors.OnSurface,
                         modifier = Modifier.padding(top = 24.dp, bottom = 8.dp),
@@ -394,7 +394,7 @@ fun VoidSettingsScreen(
                 // 4. Datos, red y carpetas locales
                 item(key = "void_hdr_net", contentType = "sec_hdr") {
                     Text(
-                        text = "Red y bóveda local",
+                        text = "Red y archivos locales",
                         style = VoidTextStyles.HeadlineSm,
                         color = VoidColors.OnSurface,
                         modifier = Modifier.padding(top = 24.dp, bottom = 8.dp),
@@ -452,7 +452,7 @@ fun VoidSettingsScreen(
                 item(key = "void_set_rescan", contentType = "chevron") {
                     VoidSettingsChevronRow(
                         title = "Re-escanear archivos locales",
-                        subtitle = if (localState.isScanning) "ESCANEANDO..." else "ACTUALIZAR BÓVEDA OFFLINE",
+                        subtitle = if (localState.isScanning) "ESCANEANDO..." else "ACTUALIZAR MÚSICA Y VIDEOS LOCALES",
                         onClick = onRescanOffline,
                         isFirst = false,
                         isLast = false,
@@ -615,7 +615,7 @@ fun VoidSettingsScreen(
                     }
                     val (title, trailing, clickAction) = when (updateState.phase) {
                         UpdatePhase.READY -> Triple("Instalar actualización", "Actualizar", onInstallUpdate)
-                        UpdatePhase.AVAILABLE -> Triple("Descargar actualización", "Bajar", onDownloadUpdate)
+                        UpdatePhase.AVAILABLE -> Triple("Descargar actualización", "Descargar", onDownloadUpdate)
                         UpdatePhase.DOWNLOADING -> Triple("Descargando APK universal", "Cancelar", onCancelUpdateDownload)
                         UpdatePhase.CHECKING -> Triple("Buscando en GitHub", "...", {})
                         else -> Triple("Buscar actualizaciones", "Comprobar", onCheckForUpdates)

@@ -538,7 +538,7 @@ fun HyprSearchBar(
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 if (query.isEmpty()) {
                     Text(
-                        text = "BUSCAR STREAM // PEGAR URL...",
+                        text = "Buscar videos, música o pegar enlace...",
                         style = AkiraTextStyles.BodyMd,
                         color = AkiraColors.OnSurfaceVariant,
                         maxLines = 1,
@@ -1707,11 +1707,11 @@ fun HyprMiniPlayerView(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    val modeTag = if (item.isLocal) "LOCAL" else "STREAM"
+                    val modeTag = if (item.isLocal) "LOCAL" else "EN LÍNEA"
                     val sub = when {
-                        isResolving -> "RESOLVIENDO..."
+                        isResolving -> "CARGANDO..."
                         isBuffering -> "CARGANDO..."
-                        else -> "${item.channel.ifBlank { "CANAL" }.uppercase()} // $modeTag"
+                        else -> "${item.channel.ifBlank { "CANAL" }.uppercase()} · $modeTag"
                     }
                     Text(
                         text = sub,
@@ -1841,7 +1841,7 @@ fun HyprMiniPlayerView(
                     overflow = TextOverflow.Ellipsis,
                 )
                 val sub = when {
-                    isResolving -> "Resolviendo…"
+                    isResolving -> "Cargando…"
                     isBuffering -> "Cargando…"
                     else -> item.channel.ifBlank { "Canal" }
                 }
