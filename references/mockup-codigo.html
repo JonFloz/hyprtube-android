@@ -1,0 +1,53 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HyprTube: Hypr Ambient</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#07070a;color:#ededf2;font:13px Inter,sans-serif;padding:24px 16px}
+:root{--g:linear-gradient(90deg,#33ccff,#ff4fd8);--c:#ffffff12;--mu:#9a9aa6}
+main{display:flex;flex-wrap:wrap;gap:24px;margin-top:20px}figcaption{color:var(--mu);margin-top:8px}
+.ph{width:360px;height:760px;border-radius:32px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 28%,#0f3d29,transparent 62%),#101014;padding:18px 18px 0;display:flex;flex-direction:column;gap:13px}
+.wide{width:760px;height:360px;background:#000;padding:18px 28px}
+h2{font-size:22px}h3{font-size:15px}small{display:block;color:var(--mu);font-size:11px;margin-top:2px}img{display:block;object-fit:cover;border-radius:10px}
+.sb,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.sb{font-size:12px;font-weight:600}
+.pill{background:var(--c);border-radius:30px;padding:8px 14px;white-space:nowrap}
+.on{border:1.5px solid transparent;background:linear-gradient(#17171d,#17171d) padding-box,var(--g) border-box}
+.chips{display:flex;gap:7px}.search{padding:13px 16px;color:var(--mu)}.seg{align-self:center;display:flex;padding:0}.seg span{padding:7px 20px;border-radius:30px}
+.strip{display:flex;gap:12px;overflow:hidden}.strip>div{flex:none}.bar{height:3px;border-radius:3px;background:#ffffff20;margin:4px 0}.bar i{display:block;height:100%;width:62%;background:var(--g);border-radius:3px}
+.it{display:flex;align-items:center;gap:11px}.it img{width:92px;height:56px}.it div{flex:1;min-width:0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bot{margin-top:auto;margin-inline:-18px}.mini{margin:0 8px 6px;background:#22222a;border-radius:14px;padding:7px 12px 4px 7px}.mini img{width:54px;height:38px}
+nav{display:flex;justify-content:space-around;background:#141419;padding:10px 0 14px;color:var(--mu);font-size:11px;text-align:center}nav svg{display:block;margin:0 auto 3px}nav .a{color:#fff}nav .a svg{stroke:#8f9bff}
+.ctl{display:flex;justify-content:space-between;align-items:center;padding:0 6px}.ctl svg{width:26px;height:26px}
+.play{width:66px;height:66px;border-radius:50%;background:#ededf2;color:#101014;display:grid;place-items:center}
+.acts{display:flex;justify-content:space-between;text-align:center;font-size:11px;color:#c5c5cf}.acts b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c);margin:0 auto 5px}
+.sheet{margin:auto -18px 0;background:#1b1b22;border-radius:22px 22px 0 0;padding:14px 18px 20px;display:grid;gap:11px}
+.card{background:var(--c);border-radius:16px;padding:13px;display:grid;gap:13px}
+.sw{width:40px;height:23px;border-radius:20px;background:#44444f;position:relative;border:0;cursor:pointer;flex:none}.sw:after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;top:3px;left:3px}.sw.y{background:var(--g)}.sw.y:after{left:20px}
+.video{margin:0 -18px;height:210px;width:360px;border-radius:0}
+.scroll{overflow-x:auto}.ph>*{flex-shrink:0}figure:first-child .ph{gap:9px}figure:first-child .strip img{height:108px!important}figure:first-child .strip+h3+.strip img{width:108px!important}
+</style>
+<h1>HyprTube: Hypr Ambient</h1><main></main>
+<script>
+const I={"s": "imagen-de-ejemplo.jpg", "d": "imagen-de-ejemplo.jpg", "a": "imagen-de-ejemplo.jpg", "o": "imagen-de-ejemplo.jpg", "g": "imagen-de-ejemplo.jpg"};
+const P={search:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',lib:'M4 7h13v13H4zM8 4h12v12M9 10l5 3-5 3z',dl:'M12 3v12M7 11l5 5 5-5M5 21h14',set:'M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6',prev:'M6 5v14M19 5l-10 7 10 7z',next:'M18 5v14M5 5l10 7-10 7z',pause:'M8 5v14M16 5v14',sh:'M3 6h4l10 12h4M3 18h4L17 6h4M18 3l3 3-3 3M18 15l3 3-3 3',rep:'M4 12V7h16l-3-3M20 12v5H4l3 3',heart:'M12 20L4 12a5 5 0 018-6 5 5 0 018 6z',time:'M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4M9 2h6',speed:'M4 18a9 9 0 1116 0M12 15l4-5',down:'M6 9l6 6 6-6',full:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'};
+const s=k=>`<svg viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`,im=(k,w,h)=>`<img src="${I[k]}" alt="" style="width:${w}px;height:${h}px">`;
+const bara=`<div class="sb"><span>14:20</span><span>▾ ◢ ▮</span></div>`,bar=`<div class="bar"><i></i></div>`,time=`<div class="row"><small>03:14</small><small>05:13</small></div>`;
+const chips=(a,c='chips')=>`<div class="${c}">${a.map((t,i)=>`<span class="pill ${i?'':'on'}">${t}</span>`).join('')}</div>`;
+const item=(k,t,a,r='⋮')=>`<div class="it">${im(k,92,56)}<div><h3>${t}</h3><small>${a}</small></div><span>${r}</span></div>`;
+const bot=n=>`<div class="bot"><div class="mini"><div class="it">${im('s',54,38)}<div><h3>COSTA RICA IN 4K</h3><small>Jacob + Katie Schwarz</small></div>${s('pause')}</div>${bar}</div><nav>${[['search','Explorar'],['lib','Biblioteca'],['dl','Descargas'],['set','Ajustes']].map((x,i)=>`<span class="${i==n?'a':''}">${s(x[0])}${x[1]}</span>`).join('')}</nav></div>`;
+const seg=v=>`<div class="row">${s('down')}<div class="pill seg"><span class="${v?'':'on'}">Música</span><span class="${v?'on':''}">Video</span></div><b>⋮</b></div>`;
+const ctl=`<div class="ctl">${s('sh')}${s('prev')}<span class="play">${s('pause')}</span>${s('next')}${s('rep')}</div>`;
+const acts=a=>`<div class="acts">${a.map(x=>`<div><b>${s(x[0])}</b>${x[1]}</div>`).join('')}</div>`;
+const A=acts([['set','Calidad 4K'],['speed','Velocidad 1.0x'],['time','Temporizador'],['dl','Descargar']]);
+const title=`<div class="row"><div><h3 style="font-size:17px">COSTA RICA IN 4K 60fps HDR</h3><small>Jacob + Katie Schwarz</small></div>${s('heart')}</div>`;
+const sw=(t,d,y)=>`<div class="row"><div><h3>${t}</h3><small>${d}</small></div><button class="sw ${y?'y':''}" aria-label="${t}"></button></div>`;
+const S=[
+['Explorar',`<h2>HyprTube</h2><div class="pill search">Buscar o pegar URL de YouTube</div>${chips(['Todo','Música','Videos','Playlists'])}<h3>Búsquedas recientes</h3><div class="chips">${['videos 4k','gamer robot','brais moure'].map(t=>`<span class="pill">↺ ${t}</span>`).join('')}</div><h3>Continuar viendo</h3><div class="strip"><div>${im('s',220,124)}${bar}<h3>COSTA RICA IN 4K</h3><small>03:14 / 05:13</small></div><div>${im('d',220,124)}${bar}<h3>¿Por qué los programadores…?</h3><small>MoureDev</small></div></div><h3>Música</h3><div class="strip">${[['a','Superstars'],['o','Olvídate'],['g','Sucio Guapo']].map(x=>`<div>${im(x[0],124,124)}<small>Kidd Keo, ${x[1]}</small></div>`).join('')}</div>${bot(0)}`],
+['Modo Música',`${seg(0)}<img src="${I.s}" alt="" style="width:290px;height:290px;align-self:center;box-shadow:0 0 70px #19d07a66">${title}${bar}${time}${ctl}${A}<div class="sheet"><h3>A continuación</h3>${item('a','SUPERSTARS','Kidd Keo','≡')}</div>`],
+['Modo Video',`${seg(1)}<img class="video" src="${I.s}" alt="">${bar}${time}${title}${ctl}${A}<div class="sheet"><div class="chips"><span class="pill on">Cola (7)</span><span class="pill">Relacionados</span></div>${item('a','SUPERSTARS','Kidd Keo')}${item('d','¿Por qué los programadores…?','MoureDev')}</div>`],
+['Biblioteca',`<h2>Biblioteca</h2>${chips(['Cola (7)','Favoritos','Historial'])}${chips(['Mezclar','Limpiar cola'])}${item('s','COSTA RICA IN 4K','Jacob + Katie Schwarz')}${item('a','SUPERSTARS','Kidd Keo')}${item('o','Olvídate','Kidd Keo')}${item('g','Sucio Guapo','Kidd Keo')}${item('d','¿Por qué los programadores…?','MoureDev')}${bot(1)}`],
+['Descargas',`<h2>Descargas</h2>${chips(['Todo','MP4','MP3'])}<div class="card">${item('s','COSTA RICA IN 4K','MP4 4K, descargando 62 %','✕')}${bar}</div>${item('a','SUPERSTARS','MP3 con carátula','✓')}${item('o','Olvídate','MP3 con carátula','✓')}<small>Se guardan en Movies/HyprTube y Music/HyprTube</small>${bot(2)}`],
+['Ajustes',`<h2>Ajustes</h2><h3>Reproducción</h3><div class="card"><div>Calidad preferida (Wi-Fi)</div>${chips(['4K','Auto','2K','1080p'])}${sw('Solo música por defecto','Ahorra batería y datos',1)}${sw('Reanudar donde lo dejaste','Recuerda la posición',1)}${sw('SponsorBlock','Salta patrocinios e intros',1)}${sw('PiP automático','Ventana flotante al salir',1)}</div><h3>Datos y red</h3><div class="card">${sw('Ahorro de datos','Baja la calidad con datos móviles')}</div>${bot(3)}`]];
+const full=q=>`<div class="ph wide" style="background:linear-gradient(#000a,#0000 40%,#000d),url(${I.s}) center/cover"><div class="row"><div><h3>COSTA RICA IN 4K 60fps HDR</h3><small>Jacob + Katie Schwarz</small></div><span>PiP ⋮</span></div><div class="ctl" style="margin:auto;width:260px">${s('prev')}<span class="play">${s('pause')}</span>${s('next')}</div><div class="row"><small>03:14 / 05:13</small>${s('full')}</div>${bar}<div class="chips" style="padding-bottom:6px">${['Música','4K','1.0x','Loop','Timer','AudioFX','Descargar'].map(t=>`<span class="pill">${t}</span>`).join('')}</div>${q?`<div style="position:absolute;right:0;top:0;bottom:0;width:260px;background:#17171df5;padding:18px;display:grid;gap:8px;align-content:start"><h3>Calidad de video</h3>${['Auto','2160p (4K)','1440p (2K)','1080p','720p'].map((t,i)=>`<span class="pill ${i==1?'on':''}">${t}</span>`).join('')}</div>`:''}</div>`;
+document.querySelector('main').innerHTML=S.map(x=>`<figure><div class="ph">${bara}${x[1]}</div><figcaption>${x[0]}</figcaption></figure>`).join('')+[['Pantalla completa',0],['Selector de calidad',1]].map(x=>`<figure class="scroll" style="max-width:100%">${full(x[1])}<figcaption>${x[0]}</figcaption></figure>`).join('');
+onclick=e=>e.target.classList.contains('sw')&&e.target.classList.toggle('y');
+</script></html>

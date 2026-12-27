@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HyprTube — Importar Spotify / CSV</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F5F5F7',
+        'on-primary': '#0D0D11',
+        'primary-container': '#22222B',
+        'on-primary-container': '#F5F5F7',
+        'secondary': '#B0B2BE',
+        'on-secondary': '#0D0D11',
+        'secondary-container': '#1A1A21',
+        'on-secondary-container': '#E2E2E8',
+        'tertiary': '#E2E2E8',
+        'on-tertiary': '#0D0D11',
+        'background': '#050507',
+        'on-background': '#F5F5F7',
+        'surface': '#050507',
+        'surface-container-lowest': '#08080B',
+        'surface-container-low': '#0D0D11',
+        'surface-container': '#131318',
+        'surface-container-high': '#1A1A21',
+        'surface-container-highest': '#22222B',
+        'on-surface': '#F5F5F7',
+        'on-surface-variant': '#9294A0',
+        'outline': '#3B3C46',
+        'outline-variant': '#1B1B22',
+        'error': '#FF5449',
+        'on-error': '#050507',
+        'warning': '#F5B749',
+        'on-warning': '#050507',
+        'success': '#4ADE80',
+        'on-success': '#050507',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between px-page-margin pt-4 pb-6 gap-4" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" data-action="close-import" aria-label="Cerrar importador" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container active:scale-95 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface truncate">Importar lista</h1>
+          <p class="font-label text-label-sm text-on-surface-variant">SPOTIFY · ARCHIVO CSV</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Import Content -->
+    <main class="flex-1 flex flex-col gap-4">
+
+      <!-- Source Switcher -->
+      <div class="grid grid-cols-2 p-1 rounded-full bg-surface-container-low" role="tablist" aria-label="Origen de importación">
+        <button type="button" role="tab" aria-selected="true" data-source="spotify" class="import-tab min-h-9 rounded-full bg-primary text-on-primary font-label text-label-sm">
+          Enlace Spotify
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-source="csv" class="import-tab min-h-9 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+          Archivo CSV
+        </button>
+      </div>
+
+      <!-- Panel: Spotify URL -->
+      <section id="panel-spotify" class="flex flex-col gap-3">
+        <div class="rounded-xl bg-surface-container-low p-3.5 flex flex-col gap-2.5">
+          <label for="spotify-url-input" class="font-label text-label-sm text-on-surface-variant">URL DE PLAYLIST PÚBLICA</label>
+          <div class="flex items-center gap-2">
+            <input id="spotify-url-input" type="url" value="https://open.spotify.com/playlist/37i9dQZF1DX..." placeholder="Pega el enlace de Spotify..." class="flex-1 min-w-0 min-h-11 rounded-lg bg-surface-container border-0 px-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-1 focus:ring-primary">
+            <button type="button" data-action="paste-url" class="px-3.5 min-h-11 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label text-label-sm shrink-0">
+              Pegar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel: CSV Upload (Hidden by default) -->
+      <section id="panel-csv" class="hidden flex flex-col gap-3">
+        <button type="button" data-action="pick-csv-file" class="w-full rounded-xl bg-surface-container-low p-5 flex flex-col items-center justify-center gap-2 text-center hover:bg-surface-container">
+          <div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-primary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <p class="font-body text-title-md text-on-surface">Seleccionar archivo .csv</p>
+          <p class="font-label text-label-sm text-on-surface-variant">Exportify · TuneMyMusic · Soundiiz</p>
+        </button>
+      </section>
+
+      <!-- Parsed Playlist Preview Bento Card -->
+      <section aria-label="Vista previa de playlist" class="rounded-xl bg-surface-container-low p-3.5 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <img src="images/image_1.png" alt="Night Drive Void" class="w-14 h-14 rounded-lg object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-sm text-success">LISTA DETECTADA</p>
+            <h2 class="font-headline text-title-md text-on-surface truncate mt-0.5">Night Drive Void</h2>
+            <p class="font-label text-label-sm text-secondary tabular-nums">38 pistas · 2 h 14 min</p>
+          </div>
+        </div>
+
+        <!-- Match Summary Bento Strip -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-lg bg-surface-container p-2.5">
+            <p class="font-label text-label-sm text-on-surface-variant">EMPAREJADAS</p>
+            <p class="font-body text-title-md text-on-surface tabular-nums mt-0.5">32 YouTube</p>
+          </div>
+          <div class="rounded-lg bg-surface-container p-2.5">
+            <p class="font-label text-label-sm text-on-surface-variant">EN BÓVEDA</p>
+            <p class="font-body text-title-md text-on-surface tabular-nums mt-0.5">6 Locales</p>
+          </div>
+        </div>
+
+        <!-- Auto-download Toggle Row -->
+        <button type="button" data-action="toggle-auto-download" aria-pressed="true" class="w-full min-h-11 rounded-lg bg-surface-container px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-surface-container-high">
+          <span class="font-body text-body-md text-on-surface">Descargar MP3 al importar</span>
+          <span class="font-label text-label-sm text-primary">ACTIVADO</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Thumb CTA -->
+    <footer class="grid grid-cols-12 gap-2.5 pt-2 shrink-0">
+      <button type="button" data-action="cancel-import" class="col-span-4 h-12 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label text-label-sm">
+        Cancelar
+      </button>
+      <button type="button" data-action="confirm-import" class="col-span-8 h-12 rounded-full bg-primary text-on-primary hover:opacity-90 font-label text-label-sm">
+        Importar 38 pistas
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.import-tab');
+      const panelSpotify = document.getElementById('panel-spotify');
+      const panelCsv = document.getElementById('panel-csv');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const isCsv = tab.dataset.source === 'csv';
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'import-tab min-h-9 rounded-full bg-primary text-on-primary font-label text-label-sm'
+              : 'import-tab min-h-9 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+          });
+          if (panelSpotify) panelSpotify.classList.toggle('hidden', isCsv);
+          if (panelCsv) panelCsv.classList.toggle('hidden', !isCsv);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

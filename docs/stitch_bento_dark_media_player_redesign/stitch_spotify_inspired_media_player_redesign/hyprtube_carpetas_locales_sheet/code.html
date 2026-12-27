@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HyprTube — Carpetas Locales (Sheet)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F5F5F7',
+        'on-primary': '#0D0D11',
+        'primary-container': '#22222B',
+        'on-primary-container': '#F5F5F7',
+        'secondary': '#B0B2BE',
+        'on-secondary': '#0D0D11',
+        'secondary-container': '#1A1A21',
+        'on-secondary-container': '#E2E2E8',
+        'tertiary': '#E2E2E8',
+        'on-tertiary': '#0D0D11',
+        'background': '#050507',
+        'on-background': '#F5F5F7',
+        'surface': '#050507',
+        'surface-container-lowest': '#08080B',
+        'surface-container-low': '#0D0D11',
+        'surface-container': '#131318',
+        'surface-container-high': '#1A1A21',
+        'surface-container-highest': '#22222B',
+        'on-surface': '#F5F5F7',
+        'on-surface-variant': '#9294A0',
+        'outline': '#3B3C46',
+        'outline-variant': '#1B1B22',
+        'error': '#FF5449',
+        'on-error': '#050507',
+        'warning': '#F5B749',
+        'on-warning': '#050507',
+        'success': '#4ADE80',
+        'on-success': '#050507',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <!-- Mobile 390px Bottom Sheet Context -->
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-end relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dimmed Background Hint (Offline / Local context) -->
+    <div class="px-page-margin pt-6 pb-4 opacity-30 pointer-events-none select-none flex flex-col gap-3" aria-hidden="true">
+      <div class="flex items-center justify-between">
+        <span class="font-headline text-headline-lg-mobile text-on-surface">Offline</span>
+        <span class="font-label text-label-sm text-on-surface-variant">3.4 GB</span>
+      </div>
+      <div class="h-12 rounded-xl bg-surface-container-low"></div>
+      <div class="h-16 rounded-xl bg-surface-container-low"></div>
+    </div>
+
+    <!-- Bottom Sheet Container -->
+    <section aria-label="Selector de carpetas locales" class="flex-1 bg-surface-container-low rounded-t-xl px-page-margin pt-3 pb-6 flex flex-col justify-between gap-4">
+      <div class="flex flex-col gap-4">
+        <!-- Drag Handle -->
+        <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+
+        <!-- Sheet Header -->
+        <header class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-lg-mobile text-on-surface truncate">Carpetas locales</h1>
+            <p class="font-label text-label-sm text-on-surface-variant tabular-nums">3 ACTIVAS · 214 PISTAS</p>
+          </div>
+          <button type="button" data-action="add-local-folder" class="px-3.5 min-h-11 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label text-label-sm shrink-0">
+            + Añadir
+          </button>
+        </header>
+
+        <!-- Folder List (Borderless Tonal Bento Rows) -->
+        <ul class="flex flex-col gap-2">
+          <li>
+            <button type="button" data-action="toggle-folder" aria-pressed="true" class="folder-row w-full rounded-xl bg-surface-container p-3.5 flex items-center justify-between gap-3 text-left hover:bg-surface-container-high">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-body text-title-md text-on-surface truncate">/Music/FLAC</p>
+                  <p class="font-label text-label-sm text-secondary truncate tabular-nums">128 pistas · 1.9 GB</p>
+                </div>
+              </div>
+              <span class="folder-check w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-action="toggle-folder" aria-pressed="true" class="folder-row w-full rounded-xl bg-surface-container p-3.5 flex items-center justify-between gap-3 text-left hover:bg-surface-container-high">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-body text-title-md text-on-surface truncate">/Download/HyprTube</p>
+                  <p class="font-label text-label-sm text-secondary truncate tabular-nums">64 pistas · 980 MB</p>
+                </div>
+              </div>
+              <span class="folder-check w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-action="toggle-folder" aria-pressed="true" class="folder-row w-full rounded-xl bg-surface-container p-3.5 flex items-center justify-between gap-3 text-left hover:bg-surface-container-high">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-body text-title-md text-on-surface truncate">/Podcasts/Offline</p>
+                  <p class="font-label text-label-sm text-secondary truncate tabular-nums">22 episodios · 510 MB</p>
+                </div>
+              </div>
+              <span class="folder-check w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </button>
+          </li>
+
+          <li>
+            <button type="button" data-action="toggle-folder" aria-pressed="false" class="folder-row w-full rounded-xl bg-background/60 p-3.5 flex items-center justify-between gap-3 text-left hover:bg-surface-container">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-body text-title-md text-on-surface-variant truncate">/Android/media/WhatsApp</p>
+                  <p class="font-label text-label-sm text-on-surface-variant truncate tabular-nums">19 archivos · Oculta</p>
+                </div>
+              </div>
+              <span class="folder-check w-6 h-6 rounded-full bg-surface-container-high inline-flex items-center justify-center shrink-0"></span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- Quick Rescan Row -->
+        <button type="button" data-action="rescan-folders" class="w-full min-h-11 rounded-xl bg-background/50 px-3.5 flex items-center justify-between text-secondary hover:text-on-surface hover:bg-surface-container">
+          <span class="font-label text-label-sm">Reescanear biblioteca local</span>
+          <span class="font-label text-label-sm text-on-surface-variant">Hace 2 h</span>
+        </button>
+      </div>
+
+      <!-- Bottom Thumb Actions -->
+      <footer class="grid grid-cols-12 gap-2.5 pt-2 shrink-0">
+        <button type="button" data-action="close-folder-sheet" class="col-span-4 h-12 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label text-label-sm">
+          Cancelar
+        </button>
+        <button type="button" data-action="apply-folders" class="col-span-8 h-12 rounded-full bg-primary text-on-primary hover:opacity-90 font-label text-label-sm">
+          Aplicar carpetas
+        </button>
+      </footer>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.folder-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          const pressed = row.getAttribute('aria-pressed') === 'true';
+          const next = !pressed;
+          row.setAttribute('aria-pressed', String(next));
+          const check = row.querySelector('.folder-check');
+          if (check) {
+            check.className = next
+              ? 'folder-check w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0'
+              : 'folder-check w-6 h-6 rounded-full bg-surface-container-high inline-flex items-center justify-center shrink-0';
+            check.innerHTML = next
+              ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+              : '';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
