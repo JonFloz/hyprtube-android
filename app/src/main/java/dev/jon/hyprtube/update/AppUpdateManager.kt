@@ -172,10 +172,9 @@ class AppUpdateManager(
      */
     fun checkNowManual() {
         scope.launch {
-            val settings = runCatching { settingsStore.getSnapshot() }.getOrNull()
             checkForUpdatesInternal(
                 manual = true,
-                wifiOnly = false.takeIf { settings == null } ?: false, // manual tap downloads even on mobile data
+                wifiOnly = false, // manual tap downloads even on mobile data
             )
         }
     }

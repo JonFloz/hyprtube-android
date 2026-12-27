@@ -13,8 +13,8 @@ android {
         applicationId = "dev.jon.hyprtube"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 10
-        versionName = "6.2.2"
+        versionCode = 11
+        versionName = "6.2.3"
 
         // Optional build flag (-Phyprtube.enableDownloads=false) for player-only / strict repository builds
         val enableDownloads = (project.findProperty("hyprtube.enableDownloads")?.toString()?.toBooleanStrictOrNull()) ?: true

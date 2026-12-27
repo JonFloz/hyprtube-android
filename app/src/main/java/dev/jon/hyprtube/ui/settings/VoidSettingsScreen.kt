@@ -594,7 +594,7 @@ fun VoidSettingsScreen(
                 if (settings.autoUpdateEnabled) {
                     item(key = "void_set_update_wifi", contentType = "toggle") {
                         VoidSettingsToggleRow(
-                            title = "Descargar updates solo en Wi-Fi",
+                            title = "Solo descargar con Wi-Fi",
                             checked = settings.autoUpdateWifiOnly,
                             onCheckedChange = { v -> onUpdateSettings { it.copy(autoUpdateWifiOnly = v) } },
                             isFirst = false,
@@ -629,7 +629,7 @@ fun VoidSettingsScreen(
                             title = title,
                             subtitle = subtitle,
                             trailingText = trailing,
-                            isError = updateState.phase == UpdatePhase.ERROR || updateState.phase == UpdatePhase.DOWNLOADING,
+                            isError = updateState.phase == UpdatePhase.ERROR,
                             onClick = clickAction,
                             applyGroupSurface = false,
                         )
