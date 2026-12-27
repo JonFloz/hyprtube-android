@@ -24,6 +24,13 @@
     kotlinx.serialization.KSerializer serializer(...);
 }
 -keep,includedescriptorclasses class dev.jon.hyprtube.ui.search.RecommendationFeed** { *; }
+-keep,includedescriptorclasses class dev.jon.hyprtube.update.**$$serializer { *; }
+-keepclassmembers class dev.jon.hyprtube.update.** {
+    *** Companion;
+}
+-keepclasseswithmembers class dev.jon.hyprtube.update.** {
+    kotlinx.serialization.KSerializer serializer(...);
+}
 
 # JNI native encoder & WorkManager worker
 -keepclasseswithmembernames class dev.jon.hyprtube.download.LameEncoder {

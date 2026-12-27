@@ -60,6 +60,8 @@ class SettingsStore(context: Context) {
         val PAUSE_FADE_ENABLED = booleanPreferencesKey("pause_fade_enabled")
         val PAUSE_FADE_DURATION_MS = intPreferencesKey("pause_fade_duration_ms")
         val IGNORE_BLUETOOTH_BUTTONS = booleanPreferencesKey("ignore_bluetooth_buttons")
+        val AUTO_UPDATE_ENABLED = booleanPreferencesKey("auto_update_enabled")
+        val AUTO_UPDATE_WIFI_ONLY = booleanPreferencesKey("auto_update_wifi_only")
         val EQUALIZER_JSON = stringPreferencesKey("equalizer_config_json")
     }
 
@@ -99,6 +101,8 @@ class SettingsStore(context: Context) {
             pauseFadeEnabled = prefs[Keys.PAUSE_FADE_ENABLED] ?: false,
             pauseFadeDurationMs = (prefs[Keys.PAUSE_FADE_DURATION_MS] ?: 400).coerceIn(200, 700),
             ignoreBluetoothButtons = prefs[Keys.IGNORE_BLUETOOTH_BUTTONS] ?: false,
+            autoUpdateEnabled = prefs[Keys.AUTO_UPDATE_ENABLED] ?: true,
+            autoUpdateWifiOnly = prefs[Keys.AUTO_UPDATE_WIFI_ONLY] ?: false,
             equalizer = decodeEqualizer(prefs[Keys.EQUALIZER_JSON]),
         )
     }
@@ -136,6 +140,8 @@ class SettingsStore(context: Context) {
             prefs[Keys.PAUSE_FADE_ENABLED] = settings.pauseFadeEnabled
             prefs[Keys.PAUSE_FADE_DURATION_MS] = settings.pauseFadeDurationMs.coerceIn(200, 700)
             prefs[Keys.IGNORE_BLUETOOTH_BUTTONS] = settings.ignoreBluetoothButtons
+            prefs[Keys.AUTO_UPDATE_ENABLED] = settings.autoUpdateEnabled
+            prefs[Keys.AUTO_UPDATE_WIFI_ONLY] = settings.autoUpdateWifiOnly
             prefs[Keys.EQUALIZER_JSON] = eqJson.encodeToString(settings.equalizer.normalized())
         }
     }

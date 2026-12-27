@@ -30,13 +30,17 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import dev.jon.hyprtube.local.LocalMediaScanner
 import dev.jon.hyprtube.model.AppThemeMode
 import dev.jon.hyprtube.player.PlaybackBridge
 import dev.jon.hyprtube.player.PlaybackService
 import dev.jon.hyprtube.ui.HyprTubeRoot
 import dev.jon.hyprtube.ui.theme.HyprTheme
+import dev.jon.hyprtube.update.AppUpdateManager
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
@@ -109,6 +113,17 @@ class MainActivity : ComponentActivity() {
         requestNotificationPermissionIfNeeded()
         handleIncomingIntent(intent)
 
+        // Check GitHub Releases automatically on launch & periodically while app stays open in foreground
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                container.updateManager.checkIfAutoEnabled(force = false)
+                while (true) {
+                    delay(AppUpdateManager.POLL_INTERVAL_MS)
+                    container.updateManager.checkIfAutoEnabled(force = true)
+                }
+            }
+        }
+
         // Keep API 31+ auto-PiP state synced ONLY when PiP eligibility, aspect ratio, or setting changes
         // (avoids hammering ActivityTaskManager Binder IPC every 500ms position tick)
         lifecycleScope.launch {
@@ -171,6 +186,7 @@ class MainActivity : ComponentActivity() {
         container.playerController.ensureServiceConnected()
         container.playerController.syncFromLivePlayer()
         container.localMediaRepo.refreshPermissionState()
+        container.updateManager.onHostResumed(this)
     }
 
     override fun onPause() {

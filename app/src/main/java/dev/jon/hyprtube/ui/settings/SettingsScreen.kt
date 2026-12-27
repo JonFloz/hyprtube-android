@@ -70,6 +70,8 @@ import dev.jon.hyprtube.ui.theme.akiraLeftAccent
 import dev.jon.hyprtube.ui.theme.isAkiraTheme
 import dev.jon.hyprtube.ui.theme.isVoidTheme
 import dev.jon.hyprtube.ui.theme.rememberCyberChamferSmShape
+import dev.jon.hyprtube.update.UpdatePhase
+import dev.jon.hyprtube.update.UpdateState
 
 @Composable
 fun SettingsScreen(
@@ -77,7 +79,12 @@ fun SettingsScreen(
     stats: StorageStats,
     localState: LocalMediaState = LocalMediaState(),
     displayMaxHeight: Int = 1080,
+    updateState: UpdateState = UpdateState(),
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
+    onCheckForUpdates: () -> Unit = {},
+    onDownloadUpdate: () -> Unit = {},
+    onInstallUpdate: () -> Unit = {},
+    onCancelUpdateDownload: () -> Unit = {},
     onOpenFolderScanner: () -> Unit = {},
     onRescanOffline: () -> Unit = {},
     onOpenBatterySettings: () -> Unit,
@@ -99,7 +106,12 @@ fun SettingsScreen(
             localState = localState,
             displayMaxHeight = displayMaxHeight,
             sleepTimerLabel = sleepTimerLabel,
+            updateState = updateState,
             onUpdateSettings = onUpdateSettings,
+            onCheckForUpdates = onCheckForUpdates,
+            onDownloadUpdate = onDownloadUpdate,
+            onInstallUpdate = onInstallUpdate,
+            onCancelUpdateDownload = onCancelUpdateDownload,
             onOpenFolderScanner = onOpenFolderScanner,
             onRescanOffline = onRescanOffline,
             onOpenEqualizer = onOpenEqualizer,
@@ -152,7 +164,7 @@ fun SettingsScreen(
             if (isAkira) {
                 AkiraScreenTitleStrip(
                     title = "AJUSTES",
-                    telemetry = "CONFIG // MOTOR V6.2",
+                    telemetry = "CONFIG // MOTOR V${BuildConfig.VERSION_NAME}",
                     accentColor = AkiraColors.Primary,
                     telemetryColor = AkiraColors.Secondary,
                 )
@@ -719,11 +731,137 @@ fun SettingsScreen(
             }
         }
 
-        // 5. Acerca de, privacidad y licencias
+        // 6. Actualizaciones automáticas (GitHub Releases)
+        item(key = "sec_updates_header") {
+            if (isAkira) {
+                Text(
+                    text = "06 // ACTUALIZACIONES GITHUB",
+                    style = AkiraTextStyles.LabelSm,
+                    color = AkiraColors.Secondary,
+                )
+            } else {
+                Text(
+                    text = "Actualizaciones",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = HyprColors.TextPrimary,
+                )
+            }
+        }
+        item(key = "sec_updates_card") {
+            val pct = (updateState.progress * 100f).toInt().coerceIn(0, 100)
+            val statusText = when (updateState.phase) {
+                UpdatePhase.IDLE -> "Versión instalada: v${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})"
+                UpdatePhase.CHECKING -> "Comprobando GitHub Releases…"
+                UpdatePhase.UP_TO_DATE -> "Al día · v${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})"
+                UpdatePhase.AVAILABLE -> "Nueva versión v${updateState.release?.versionName ?: ""} disponible"
+                UpdatePhase.DOWNLOADING -> "Descargando v${updateState.release?.versionName ?: ""} · $pct%"
+                UpdatePhase.READY -> "v${updateState.release?.versionName ?: ""} lista para instalar (se borra al actualizar)"
+                UpdatePhase.ERROR -> updateState.errorMessage ?: "Error al comprobar actualizaciones"
+            }
+            HyprSettingsCard {
+                SettingsToggleRow(
+                    title = "Actualizaciones automáticas",
+                    subtitle = "Comprueba y descarga nuevas APK desde GitHub Releases",
+                    checked = settings.autoUpdateEnabled,
+                    onCheckedChange = { v -> onUpdateSettings { it.copy(autoUpdateEnabled = v) } },
+                )
+                AnimatedVisibility(visible = settings.autoUpdateEnabled) {
+                    SettingsToggleRow(
+                        title = "Solo descargar con Wi-Fi",
+                        subtitle = "Evita bajar la APK usando datos móviles",
+                        checked = settings.autoUpdateWifiOnly,
+                        onCheckedChange = { v -> onUpdateSettings { it.copy(autoUpdateWifiOnly = v) } },
+                    )
+                }
+                Text(
+                    text = if (isAkira) statusText.uppercase() else statusText,
+                    style = if (isAkira) AkiraTextStyles.LabelSm else MaterialTheme.typography.bodySmall,
+                    color = when (updateState.phase) {
+                        UpdatePhase.READY -> if (isAkira) AkiraColors.Secondary else HyprColors.BrandStart
+                        UpdatePhase.ERROR -> HyprColors.Error
+                        else -> if (isAkira) AkiraColors.OnSurfaceVariant else HyprColors.TextSecondary
+                    },
+                )
+                if (updateState.phase == UpdatePhase.DOWNLOADING) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(5.dp)
+                            .clip(CircleShape)
+                            .background(if (isAkira) AkiraColors.SurfaceContainerHighest else HyprColors.ProgressTrack),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth(updateState.progress.coerceIn(0.03f, 1f))
+                                .height(5.dp)
+                                .clip(CircleShape)
+                                .background(if (isAkira) AkiraColors.Secondary else HyprColors.BrandStart),
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(HyprDimens.ChipGap),
+                ) {
+                    when (updateState.phase) {
+                        UpdatePhase.READY -> {
+                            HyprChip(
+                                text = "Instalar v${updateState.release?.versionName ?: ""}",
+                                selected = true,
+                                leadingIcon = HyprIcons.Check,
+                                fillWidth = true,
+                                onClick = onInstallUpdate,
+                                modifier = Modifier.weight(1f),
+                            )
+                            HyprChip(
+                                text = "Comprobar",
+                                selected = false,
+                                leadingIcon = HyprIcons.Refresh,
+                                fillWidth = true,
+                                onClick = onCheckForUpdates,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        UpdatePhase.AVAILABLE -> {
+                            HyprChip(
+                                text = "Descargar v${updateState.release?.versionName ?: ""}",
+                                selected = true,
+                                leadingIcon = HyprIcons.Download,
+                                fillWidth = true,
+                                onClick = onDownloadUpdate,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        UpdatePhase.DOWNLOADING -> {
+                            HyprChip(
+                                text = "Cancelar descarga",
+                                selected = false,
+                                leadingIcon = HyprIcons.Close,
+                                fillWidth = true,
+                                onClick = onCancelUpdateDownload,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        else -> {
+                            HyprChip(
+                                text = if (updateState.phase == UpdatePhase.CHECKING) "Buscando…" else "Buscar actualizaciones",
+                                selected = updateState.phase != UpdatePhase.CHECKING,
+                                leadingIcon = HyprIcons.Refresh,
+                                fillWidth = true,
+                                onClick = { if (updateState.phase != UpdatePhase.CHECKING) onCheckForUpdates() },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // 7. Acerca de, privacidad y licencias
         item(key = "sec_about_header") {
             if (isAkira) {
                 Text(
-                    text = "06 // ACERCA DE Y LICENCIAS",
+                    text = "07 // ACERCA DE Y LICENCIAS",
                     style = AkiraTextStyles.LabelSm,
                     color = AkiraColors.OnSurfaceVariant,
                 )

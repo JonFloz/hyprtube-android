@@ -14,7 +14,7 @@ android {
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 8
-        versionName = "Beta-V6.2"
+        versionName = "6.2.0"
 
         // Optional build flag (-Phyprtube.enableDownloads=false) for player-only / strict repository builds
         val enableDownloads = (project.findProperty("hyprtube.enableDownloads")?.toString()?.toBooleanStrictOrNull()) ?: true
@@ -25,6 +25,18 @@ android {
         }
     }
 
+    signingConfigs {
+        val ksPath = System.getenv("HYPRTUBE_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+        if (ksPath != null && file(ksPath).exists()) {
+            create("releaseCustom") {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("HYPRTUBE_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
+                keyAlias = System.getenv("HYPRTUBE_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "androiddebugkey"
+                keyPassword = System.getenv("HYPRTUBE_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
@@ -32,7 +44,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("releaseCustom") ?: signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -46,6 +58,17 @@ android {
             reset()
             include("arm64-v8a", "armeabi-v7a", "x86_64")
             isUniversalApk = true
+        }
+    }
+
+    applicationVariants.all {
+        if (buildType.name == "release") {
+            val variantVersion = versionName
+            outputs.all {
+                val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
+                val abi = output.getFilter(com.android.build.OutputFile.ABI) ?: "universal"
+                output.outputFileName = "HyprTube-$abi-$variantVersion.apk"
+            }
         }
     }
 

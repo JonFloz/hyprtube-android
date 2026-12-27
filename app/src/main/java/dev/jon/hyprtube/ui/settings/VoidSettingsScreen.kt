@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -56,6 +57,8 @@ import dev.jon.hyprtube.ui.theme.VoidColors
 import dev.jon.hyprtube.ui.theme.VoidDimens
 import dev.jon.hyprtube.ui.theme.VoidShapes
 import dev.jon.hyprtube.ui.theme.VoidTextStyles
+import dev.jon.hyprtube.update.UpdatePhase
+import dev.jon.hyprtube.update.UpdateState
 
 private val VoidSetTitleNormalStyle = VoidTextStyles.TitleMd.copy(color = VoidColors.OnSurface)
 private val VoidSetTitleErrorStyle = VoidTextStyles.TitleMd.copy(color = VoidColors.Error)
@@ -78,7 +81,12 @@ fun VoidSettingsScreen(
     localState: LocalMediaState,
     displayMaxHeight: Int,
     sleepTimerLabel: String,
+    updateState: UpdateState,
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
+    onCheckForUpdates: () -> Unit,
+    onDownloadUpdate: () -> Unit,
+    onInstallUpdate: () -> Unit,
+    onCancelUpdateDownload: () -> Unit,
     onOpenFolderScanner: () -> Unit,
     onRescanOffline: () -> Unit,
     onOpenEqualizer: () -> Unit,
@@ -564,7 +572,89 @@ fun VoidSettingsScreen(
                     )
                 }
 
-                // 6. Acerca de y licencias
+                // 6. Actualizaciones automáticas (GitHub)
+                item(key = "void_hdr_updates", contentType = "sec_hdr") {
+                    Text(
+                        text = "Actualizaciones",
+                        style = VoidTextStyles.HeadlineSm,
+                        color = VoidColors.OnSurface,
+                        modifier = Modifier.padding(top = 24.dp, bottom = 8.dp),
+                    )
+                }
+                item(key = "void_set_auto_update", contentType = "toggle") {
+                    VoidSettingsToggleRow(
+                        title = "Actualizaciones automáticas",
+                        customSubtitle = if (settings.autoUpdateEnabled) "GITHUB RELEASES · ACTIVO" else "DESACTIVADO",
+                        checked = settings.autoUpdateEnabled,
+                        onCheckedChange = { v -> onUpdateSettings { it.copy(autoUpdateEnabled = v) } },
+                        isFirst = true,
+                        isLast = false,
+                    )
+                }
+                if (settings.autoUpdateEnabled) {
+                    item(key = "void_set_update_wifi", contentType = "toggle") {
+                        VoidSettingsToggleRow(
+                            title = "Descargar updates solo en Wi-Fi",
+                            checked = settings.autoUpdateWifiOnly,
+                            onCheckedChange = { v -> onUpdateSettings { it.copy(autoUpdateWifiOnly = v) } },
+                            isFirst = false,
+                            isLast = false,
+                        )
+                    }
+                }
+                item(key = "void_set_update_action", contentType = "update_action") {
+                    val pct = (updateState.progress * 100f).toInt().coerceIn(0, 100)
+                    val subtitle = when (updateState.phase) {
+                        UpdatePhase.IDLE -> "INSTALADA V${BuildConfig.VERSION_NAME} (BUILD ${BuildConfig.VERSION_CODE})"
+                        UpdatePhase.CHECKING -> "COMPROBANDO GITHUB RELEASES..."
+                        UpdatePhase.UP_TO_DATE -> "AL DÍA · V${BuildConfig.VERSION_NAME}"
+                        UpdatePhase.AVAILABLE -> "NUEVA V${updateState.release?.versionName ?: ""} DISPONIBLE"
+                        UpdatePhase.DOWNLOADING -> "DESCARGANDO V${updateState.release?.versionName ?: ""} · $pct%"
+                        UpdatePhase.READY -> "V${updateState.release?.versionName ?: ""} LISTA · SE BORRA AL ACTUALIZAR"
+                        UpdatePhase.ERROR -> (updateState.errorMessage ?: "ERROR DE CONEXIÓN").uppercase()
+                    }
+                    val (title, trailing, clickAction) = when (updateState.phase) {
+                        UpdatePhase.READY -> Triple("Instalar actualización", "Actualizar", onInstallUpdate)
+                        UpdatePhase.AVAILABLE -> Triple("Descargar actualización", "Bajar", onDownloadUpdate)
+                        UpdatePhase.DOWNLOADING -> Triple("Descargando APK universal", "Cancelar", onCancelUpdateDownload)
+                        UpdatePhase.CHECKING -> Triple("Buscando en GitHub", "...", {})
+                        else -> Triple("Buscar actualizaciones", "Comprobar", onCheckForUpdates)
+                    }
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .voidGroupedRowSurface(isFirst = false, isLast = true),
+                    ) {
+                        VoidSettingsValueRow(
+                            title = title,
+                            subtitle = subtitle,
+                            trailingText = trailing,
+                            isError = updateState.phase == UpdatePhase.ERROR || updateState.phase == UpdatePhase.DOWNLOADING,
+                            onClick = clickAction,
+                            applyGroupSurface = false,
+                        )
+                        if (updateState.phase == UpdatePhase.DOWNLOADING) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                                    .height(4.dp)
+                                    .clip(CircleShape)
+                                    .background(VoidColors.SurfaceContainer),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth(updateState.progress.coerceIn(0.03f, 1f))
+                                        .height(4.dp)
+                                        .clip(CircleShape)
+                                        .background(VoidColors.Primary),
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // 7. Acerca de y licencias
                 item(key = "void_hdr_about", contentType = "sec_hdr") {
                     Text(
                         text = "Acerca de",

@@ -928,6 +928,8 @@ data class AppSettings(
     val pauseFadeEnabled: Boolean = false,
     val pauseFadeDurationMs: Int = 400,
     val ignoreBluetoothButtons: Boolean = false,
+    val autoUpdateEnabled: Boolean = true,
+    val autoUpdateWifiOnly: Boolean = false,
     val equalizer: EqualizerConfig = EqualizerConfig(),
 )
 

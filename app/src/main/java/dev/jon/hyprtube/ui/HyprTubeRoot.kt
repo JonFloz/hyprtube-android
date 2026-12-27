@@ -103,6 +103,7 @@ import dev.jon.hyprtube.ui.components.HyprAdaptiveOptionPanel
 import dev.jon.hyprtube.ui.components.HyprChip
 import dev.jon.hyprtube.ui.components.HyprMiniPlayerView
 import dev.jon.hyprtube.ui.components.HyprProgressBar
+import dev.jon.hyprtube.ui.components.HyprUpdateBanner
 import dev.jon.hyprtube.ui.components.OpenSourceLicensesSheet
 import dev.jon.hyprtube.ui.components.SimpleOptionSheet
 import dev.jon.hyprtube.ui.components.SleepTimerSheet
@@ -147,6 +148,9 @@ import dev.jon.hyprtube.ui.theme.hyprAppBackground
 import dev.jon.hyprtube.ui.theme.isAkiraTheme
 import dev.jon.hyprtube.ui.theme.isVoidTheme
 import dev.jon.hyprtube.ui.theme.rememberCyberChamferSmShape
+import dev.jon.hyprtube.update.InstallLaunchResult
+import dev.jon.hyprtube.update.UpdatePhase
+import dev.jon.hyprtube.update.UpdateState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -302,6 +306,27 @@ fun HyprTubeRoot(
     val localPlaylists by container.libraryRepo.localPlaylistsFlow.collectAsState(initial = emptyList())
     val onlinePlaylists by container.libraryRepo.onlinePlaylistsFlow.collectAsState(initial = emptyList())
     val importJobs by container.libraryRepo.playlistImportJobsFlow.collectAsState(initial = emptyList())
+    val updateState by container.updateManager.state.collectAsState()
+
+    val triggerInstallUpdate: () -> Unit = {
+        when (container.updateManager.installReadyApk(context)) {
+            InstallLaunchResult.LAUNCHED -> Unit
+            InstallLaunchResult.NEEDS_INSTALL_PERMISSION -> {
+                Toast.makeText(
+                    context,
+                    "Activa 'Instalar apps desconocidas' para HyprTube y vuelve atrás",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+            InstallLaunchResult.MISSING_APK -> {
+                Toast.makeText(context, "APK no encontrada; comprobando de nuevo…", Toast.LENGTH_SHORT).show()
+                container.updateManager.checkNowManual()
+            }
+            InstallLaunchResult.ERROR -> {
+                Toast.makeText(context, "No se pudo abrir el instalador de Android", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
     // Derive Music shelf items cleanly from local music/favorites/history without extra network calls (max 10)
     val musicShelfItems = remember(favorites, history, continueWatching) {
@@ -778,7 +803,7 @@ fun HyprTubeRoot(
         }
         val isWide = layoutMetrics.useNavRail
 
-        val navItems = remember(isVoid, isAkira, isWide, activeDownloadCount) {
+        val navItems = remember(isVoid, isAkira, isWide, activeDownloadCount, updateState.phase) {
             buildList {
                 add(
                     NavDest(
@@ -847,7 +872,7 @@ fun HyprTubeRoot(
                             isAkira -> AkiraIcons.NavSettings
                             else -> HyprIcons.Settings
                         },
-                        badge = 0,
+                        badge = if (updateState.phase == UpdatePhase.READY) 1 else 0,
                     )
                 )
             }
@@ -1035,6 +1060,11 @@ fun HyprTubeRoot(
                     container.downloadCoordinator.clearFinishedImportJobs()
                 },
                 onUpdateSettings = { transform -> scope.launch { container.settingsStore.update(transform) } },
+                updateState = updateState,
+                onCheckForUpdates = { container.updateManager.checkNowManual() },
+                onDownloadUpdate = { container.updateManager.downloadPendingRelease() },
+                onInstallUpdate = triggerInstallUpdate,
+                onCancelUpdateDownload = { container.updateManager.cancelDownload() },
                 onOpenBatterySettings = onOpenBatterySettings,
                 onExportBackup = onExportBackup,
                 onImportBackup = onImportBackup,
@@ -1114,7 +1144,18 @@ fun HyprTubeRoot(
                         .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.End + WindowInsetsSides.Bottom))
                         .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.End)),
                 ) {
-                    renderMainContent()
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        if (!isFullscreen && !isInPipMode) {
+                            HyprUpdateBanner(
+                                state = updateState,
+                                onInstallClick = triggerInstallUpdate,
+                                onDismiss = { container.updateManager.dismissBanner() },
+                            )
+                        }
+                        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            renderMainContent()
+                        }
+                    }
 
                     if (playbackShell.hasActiveMedia && !isPlayerExpanded) {
                         val miniMod = if (layoutMetrics.miniPlayerMaxWidth != Dp.Unspecified) {
@@ -1147,7 +1188,18 @@ fun HyprTubeRoot(
                         .fillMaxWidth()
                         .statusBarsPadding(),
                 ) {
-                    renderMainContent()
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        if (!isFullscreen && !isInPipMode) {
+                            HyprUpdateBanner(
+                                state = updateState,
+                                onInstallClick = triggerInstallUpdate,
+                                onDismiss = { container.updateManager.dismissBanner() },
+                            )
+                        }
+                        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            renderMainContent()
+                        }
+                    }
 
                     if (!isVoid && playbackShell.hasActiveMedia && !isPlayerExpanded) {
                         val miniMod = if (layoutMetrics.miniPlayerMaxWidth != Dp.Unspecified) {
@@ -2621,6 +2673,11 @@ private fun MainScreenContent(
     onDeleteDownload: (String) -> Unit,
     onClearFinishedDownloads: () -> Unit,
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
+    updateState: UpdateState,
+    onCheckForUpdates: () -> Unit,
+    onDownloadUpdate: () -> Unit,
+    onInstallUpdate: () -> Unit,
+    onCancelUpdateDownload: () -> Unit,
     onOpenBatterySettings: () -> Unit,
     onExportBackup: () -> Unit,
     onImportBackup: () -> Unit,
@@ -2829,7 +2886,12 @@ private fun MainScreenContent(
                     stats = stats,
                     localState = localState,
                     displayMaxHeight = displayMaxHeight,
+                    updateState = updateState,
                     onUpdateSettings = onUpdateSettings,
+                    onCheckForUpdates = onCheckForUpdates,
+                    onDownloadUpdate = onDownloadUpdate,
+                    onInstallUpdate = onInstallUpdate,
+                    onCancelUpdateDownload = onCancelUpdateDownload,
                     onOpenFolderScanner = onOpenFolderScanner,
                     onRescanOffline = onRescanOffline,
                     onOpenBatterySettings = onOpenBatterySettings,

@@ -22,6 +22,7 @@ import dev.jon.hyprtube.storage.HyprTubeDatabase
 import dev.jon.hyprtube.storage.LibraryRepository
 import dev.jon.hyprtube.storage.SettingsStore
 import dev.jon.hyprtube.ui.search.RecommendationEngine
+import dev.jon.hyprtube.update.AppUpdateManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -80,6 +81,13 @@ class AppContainer(context: Context) {
             context = appContext,
             settingsStore = settingsStore,
             libraryRepo = libraryRepo,
+        )
+    }
+
+    val updateManager: AppUpdateManager by lazy {
+        AppUpdateManager(
+            context = appContext,
+            settingsStore = settingsStore,
         )
     }
 
@@ -193,5 +201,7 @@ class AppContainer(context: Context) {
         }
         // Pre-warm NewPipeExtractor in background to cut first-video startup latency
         streamResolver.warmUp()
+        // Initialize updater (cleans up old installed APKs & restores any pending downloaded APK)
+        updateManager
     }
 }
