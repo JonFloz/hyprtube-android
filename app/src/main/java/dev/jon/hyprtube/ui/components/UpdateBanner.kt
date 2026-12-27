@@ -123,8 +123,8 @@ fun HyprUpdateBanner(
                 ) {
                     Text(
                         text = when {
-                            isReady && isAkira -> "NUEVA VERSIÓN // v${release.versionName}"
-                            isReady -> "Actualización v${release.versionName} lista"
+                            isReady && isAkira -> "V${release.versionName} LISTA"
+                            isReady -> "v${release.versionName} lista"
                             isAkira -> "DESCARGANDO v${release.versionName} · $pct%"
                             else -> "Descargando v${release.versionName} · $pct%"
                         },
@@ -143,8 +143,8 @@ fun HyprUpdateBanner(
                     )
                     Text(
                         text = when {
-                            isReady -> "Toca Actualizar para instalar (la APK se borrará al terminar)"
-                            else -> "Descarga automática desde GitHub Releases"
+                            isReady -> "Toca Actualizar para instalar"
+                            else -> "Actualización automática (GitHub)"
                         },
                         style = when {
                             isAkira -> AkiraTextStyles.LabelSm

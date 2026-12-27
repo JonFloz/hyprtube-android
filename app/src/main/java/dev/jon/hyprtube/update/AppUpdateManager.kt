@@ -747,8 +747,8 @@ class AppUpdateManager(
         const val GITHUB_OWNER = "JonFloz"
         const val GITHUB_REPO = "hyprtube-android"
         const val LATEST_RELEASE_URL = "https://api.github.com/repos/$GITHUB_OWNER/$GITHUB_REPO/releases/latest"
-        const val POLL_INTERVAL_MS = 15L * 60L * 1000L // 15 min while app is open in foreground
-        private const val AUTO_CHECK_COOLDOWN_MS = 3L * 60L * 1000L // avoid hammering on rapid tab/activity bounces
+        const val POLL_INTERVAL_MS = 5L * 60L * 1000L // 5 min while app is open (0 quota cost on ETag 304)
+        private const val AUTO_CHECK_COOLDOWN_MS = 60L * 1000L // 1 min cooldown on rapid activity bounces
 
         private const val PREFS_NAME = "hyprtube_updater"
         private const val KEY_LAST_ETAG = "last_etag"
